@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Football Scorebug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scorebug.css">
+</head>
+<body class="preview"><!-- remove class="preview" for a transparent background (OBS / broadcast) -->
+  <div id="scorebug" class="bug">
+
+    <!-- Down & distance box (behind everything; shows above the bug) -->
+    <div class="box popup hgrad away"><div class="popup-text"></div></div>
+    <div class="box popup hgrad home"><div class="popup-text"></div></div>
+
+    <!-- Layers, bottom to top. Each side has its own boxes. -->
+    <div class="box lower hgrad away"></div>
+    <div class="box lower hgrad home"></div>
+    <div class="record away"><span data-fit data-field="away.record"></span></div>
+    <div class="record home"><span data-fit data-field="home.record"></span></div>
+
+    <div class="box logos vgrad away"><div class="logo away" data-field="away.logo"><img alt=""></div></div>
+    <div class="box logos vgrad home"><div class="logo home" data-field="home.logo"><img alt=""></div></div>
+
+    <div class="box outer hgrad away"></div>
+    <div class="box outer hgrad home"></div>
+    <div class="box inner vgrad away"></div>
+    <div class="box inner vgrad home"></div>
+
+    <div class="team away" data-team="away">
+      <div class="abbr"><span data-fit data-field="away.abbr"></span></div>
+      <div class="score"><span data-field="away.score"></span></div>
+      <div class="timeouts"><i></i><i></i><i></i></div>
+    </div>
+    <div class="team home" data-team="home">
+      <div class="abbr"><span data-fit data-field="home.abbr"></span></div>
+      <div class="score"><span data-field="home.score"></span></div>
+      <div class="timeouts"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="box center vgrad">
+      <div class="clock" data-field="clock"></div>
+      <div class="quarter" data-field="quarter"></div>
+    </div>
+  </div>
+
+  <!-- preview only (hidden when the "preview" class is removed for OBS, and once the panel is connected) -->
+  <a class="open-panel" href="panel.html" target="_blank" rel="noopener">OPEN CONTROL PANEL</a>
+
+  <script src="scorebug.js"></script>
+</body>
+</html>
