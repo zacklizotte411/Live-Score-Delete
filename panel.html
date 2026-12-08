@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scorebug Control Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="top">
+    <h1>SCOREBUG CONTROL</h1>
+    <div class="status">
+      <span class="ind"><i class="led" id="ledLink"></i>LINK</span>
+      <span class="ind"><i class="led" id="ledAir"></i>ON AIR</span>
+    </div>
+  </header>
+
+  <main class="deck">
+
+    <!-- GAME CLOCK -->
+    <section class="module center" id="clockModule">
+      <div class="label">GAME CLOCK</div>
+      <div class="lcd clock" id="clock">15:00</div>
+      <div class="row">
+        <button class="btn green" id="clockRun" data-cmd="toggleClock">START</button>
+        <button class="btn" data-cmd="resetTime">RESET 15:00</button>
+      </div>
+      <div class="row">
+        <label class="fw"><span>SET TIME (MM:SS)</span><input class="fld" id="timeIn" maxlength="5" placeholder="10:49" autocomplete="off"></label>
+        <button class="btn" id="timeSet">SET</button>
+      </div>
+      <div class="label">QUARTER (resets the clock)</div>
+      <div class="knob" id="quarterKnob" tabindex="0"></div>
+    </section>
+
+    <!-- AWAY / HOME are built by panel.js -->
+    <div id="awaySlot" class="slot"></div>
+    <div id="homeSlot" class="slot"></div>
+
+    <!-- DOWN & DISTANCE -->
+    <section class="module center wide" id="ddModule">
+      <div class="label">DOWN &amp; DISTANCE BOX</div>
+      <div class="dd">
+        <div class="col">
+          <div class="label">DOWN</div>
+          <div class="knob" id="downKnob" tabindex="0"></div>
+        </div>
+        <div class="col grow">
+          <div class="label">SIDE (turning on resets to 1ST &amp; 10)</div>
+          <div class="seg" id="sideSeg">
+            <button class="btn" data-side="away">AWAY</button>
+            <button class="btn" data-side="off">OFF</button>
+            <button class="btn" data-side="home">HOME</button>
+          </div>
+          <div class="row">
+            <label class="fw"><span>YARDS TO GO</span><input class="fld" id="distIn" maxlength="4" placeholder="10" autocomplete="off"></label>
+            <button class="btn" id="goalBtn">GOAL</button>
+          </div>
+          <div class="row">
+            <label class="fw"><span>FLAG TEXT</span><input class="fld" id="flagIn" maxlength="30" placeholder="FLAG" autocomplete="off"></label>
+            <button class="btn amber" id="flagBtn">FLAG</button>
+            <button class="btn red" id="redBtn">RED ZONE</button>
+          </div>
+        </div>
+        <div class="col">
+          <div class="label">PLAY CLOCK</div>
+          <div class="lcd play" id="play">:40</div>
+          <button class="btn green" id="playRun" data-cmd="togglePlayClock">START</button>
+          <div class="row">
+            <button class="btn" data-cmd="resetPlayClock" data-args="[40]">40</button>
+            <button class="btn" data-cmd="resetPlayClock" data-args="[25]">25</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROADCAST -->
+    <section class="module center" id="bcModule">
+      <div class="label">BROADCAST</div>
+      <button class="btn green big" id="bugBtn" data-cmd="toggleBug">ON AIR</button>
+      <div class="label">MESSAGE IN THE BOX (4 SECONDS)</div>
+      <label class="fw"><span>TEXT</span><input class="fld" id="msgIn" maxlength="30" placeholder="TOUCHDOWN" autocomplete="off"></label>
+      <div class="row">
+        <button class="btn" id="msgAway">SEND AWAY</button>
+        <button class="btn" id="msgHome">SEND HOME</button>
+      </div>
+      <div class="label">NEW GAME (hold)</div>
+      <button class="btn red hold" id="newGame"><b></b><span>HOLD TO ERASE GAME</span></button>
+    </section>
+
+  </main>
+
+  <p class="foot">Keep <b>index.html</b> open in the same browser (or OBS) as this panel. The panel needs no server.</p>
+
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* Scorebug control panel: same look as the bug (Montserrat ExtraBold / Black, rounded boxes,
+   color gradients, white overlay stroke), dressed as hardware: buttons, knobs, lamps, LCDs. */
+
+:root {
+  --stroke: 2px;                     /* overlay stroke (scaled down from the bug's 6px on a 4800 stage) */
+  --away-light: #1b3b5d;  --away-main: #002244;  --away-dark: #000b2b;
+  --home-light: #19999f;  --home-main: #0080c6;  --home-dark: #00669d;
+  --center-light: #3c3c4b; --center-main: #232332; --center-dark: #0a0a19;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #101015; color: #fff;
+  font-family: 'Montserrat', sans-serif; font-weight: 800;
+  padding: 24px 28px 18px; user-select: none; -webkit-user-select: none;
+}
+
+/* ---- Header ---- */
+.top { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 20px; }
+.top h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: .22em; }
+.status { display: flex; gap: 26px; font-size: 12px; letter-spacing: .2em; }
+.ind { display: flex; align-items: center; gap: 10px; opacity: .85; }
+.led {
+  width: 14px; height: 14px; border-radius: 50%; background: #3a1018;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.12);
+  transition: background .2s, box-shadow .2s;
+}
+.led.on { background: #2cff85; box-shadow: inset 0 -2px 3px rgba(0,0,0,.25), 0 0 0 2px rgba(255,255,255,.2), 0 0 14px #2cff85; }
+.led.red.on { background: #ff3b3b; box-shadow: inset 0 -2px 3px rgba(0,0,0,.25), 0 0 0 2px rgba(255,255,255,.2), 0 0 14px #ff3b3b; }
+
+/* ---- Layout ---- */
+.deck { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 22px; align-items: stretch; }
+.slot { display: contents; }
+.module.wide { grid-column: span 2; }
+@media (max-width: 1100px) { .deck { grid-template-columns: 1fr 1fr; } .module.wide { grid-column: span 2; } }
+@media (max-width: 720px)  { .deck { grid-template-columns: 1fr; } .module.wide { grid-column: auto; } }
+
+/* ---- Modules: gradient box + white overlay stroke (like the bug's boxes) ---- */
+.module {
+  --c-light: var(--center-light); --c-main: var(--center-main); --c-dark: var(--center-dark);
+  position: relative; border-radius: 30px; padding: 22px 24px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: linear-gradient(180deg, var(--c-light) 0%, var(--c-main) 20%, var(--c-main) 80%, var(--c-dark) 100%);
+  box-shadow: 0 14px 30px rgba(0,0,0,.45);
+}
+.module::after, .btn::after, .fw::after, .lcd::after, .knob .cap::after {
+  content: ''; position: absolute; inset: 0; border: var(--stroke) solid #fff; border-radius: inherit;
+  mix-blend-mode: overlay; pointer-events: none;
+}
+.module.away { --c-light: var(--away-light); --c-main: var(--away-main); --c-dark: var(--away-dark); }
+.module.home { --c-light: var(--home-light); --c-main: var(--home-main); --c-dark: var(--home-dark); }
+
+/* silk-screened labels */
+.label { font-size: 11px; letter-spacing: .24em; opacity: .7; }
+.row { display: flex; gap: 12px; align-items: flex-end; }
+.row > .btn { flex: 1; }
+
+/* ---- LCD readouts ---- */
+.lcd {
+  position: relative; border-radius: 18px; text-align: center; font-weight: 900; line-height: 1;
+  background: #06060a; padding: 14px 10px; font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 5px 16px rgba(0,0,0,.85);
+}
+.lcd.clock { font-size: 96px; }
+.lcd.play  { font-size: 54px; }
+.lcd.score { font-size: 110px; }
+.lcd.red   { color: #ff3b3b; }
+
+/* ---- Text fields ---- */
+.fw { position: relative; display: block; flex: 1; border-radius: 16px; background: #08080d;
+      padding: 8px 14px 6px; box-shadow: inset 0 4px 12px rgba(0,0,0,.75); }
+.fw span { display: block; font-size: 9px; letter-spacing: .22em; opacity: .55; }
+.fld {
+  width: 100%; border: 0; outline: 0; background: transparent; color: #fff;
+  font: inherit; font-size: 20px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 2px 0;
+  user-select: text; -webkit-user-select: text;
+}
+.fld::placeholder { color: rgba(255,255,255,.22); }
+.fw:focus-within { box-shadow: inset 0 4px 12px rgba(0,0,0,.75), 0 0 0 3px rgba(255,255,255,.35); }
+
+/* ---- Buttons ---- */
+.btn {
+  --lit-l: #8e8ea3; --lit: #6c6c84; --lit-d: #3b3b4d;
+  position: relative; appearance: none; border: 0; cursor: pointer; color: #fff;
+  font: inherit; font-size: 15px; font-weight: 800; letter-spacing: .12em; padding: 15px 16px;
+  border-radius: 16px; background: linear-gradient(180deg, #53536a 0%, #34344a 20%, #34344a 75%, #232334 100%);
+  box-shadow: 0 5px 0 #08080e, 0 9px 14px rgba(0,0,0,.5);
+  transition: transform .06s, box-shadow .06s, background .2s, color .2s;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn:active, .btn.press { transform: translateY(4px); box-shadow: 0 1px 0 #08080e, 0 3px 6px rgba(0,0,0,.5); }
+.btn.on { background: linear-gradient(180deg, var(--lit-l) 0%, var(--lit) 22%, var(--lit) 75%, var(--lit-d) 100%);
+          box-shadow: 0 5px 0 #08080e, 0 0 24px var(--lit), 0 9px 14px rgba(0,0,0,.5); }
+.btn.on:active { box-shadow: 0 1px 0 #08080e, 0 0 24px var(--lit); }
+.btn.green { --lit-l: #5be59b; --lit: #1fb865; --lit-d: #0f7d42; }
+.btn.red   { --lit-l: #ff6b7d; --lit: #e0263f; --lit-d: #9d0b23; }
+.btn.amber { --lit-l: #ffe45c; --lit: #f7c600; --lit-d: #c99a00; color: #fff; }
+.btn.amber.on { color: #1a1a1a; }
+.btn.big { font-size: 22px; padding: 22px 16px; }
+.btn.latch.on { color: #1a1a1a; }
+
+/* segmented 3-position switch */
+.seg { display: flex; gap: 8px; padding: 8px; border-radius: 22px; background: #08080d; box-shadow: inset 0 4px 12px rgba(0,0,0,.75); }
+.seg .btn { flex: 1; }
+.seg .btn.on { --lit-l: #8e8ea3; --lit: #6c6c84; --lit-d: #3b3b4d; }
+.seg .btn[data-side="off"].on { --lit-l: #53536a; --lit: #34344a; --lit-d: #232334; box-shadow: 0 5px 0 #08080e, 0 9px 14px rgba(0,0,0,.5); }
+
+/* hold-to-confirm button */
+.btn.hold { overflow: hidden; }
+.btn.hold b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255,255,255,.28); border-radius: inherit; }
+.btn.hold span { position: relative; }
+.btn.hold.holding b { width: 100%; transition: width 1.5s linear; }
+.btn.hold { background: linear-gradient(180deg, #ff6b7d 0%, #e0263f 22%, #e0263f 75%, #9d0b23 100%); }
+
+/* timeout lamps */
+.lamps { gap: 14px; justify-content: center; align-items: center; }
+.lamp {
+  width: 54px; height: 54px; border-radius: 50%; border: 0; cursor: pointer; position: relative;
+  background: radial-gradient(circle at 35% 30%, #4a2a30, #2a1218 70%);
+  box-shadow: inset 0 3px 6px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.12), 0 4px 8px rgba(0,0,0,.45);
+  transition: background .15s, box-shadow .15s;
+}
+.lamp.on { background: radial-gradient(circle at 35% 30%, #fff6c4, #ffd21f 55%, #d99c00);
+           box-shadow: inset 0 -3px 6px rgba(0,0,0,.2), 0 0 0 3px rgba(255,255,255,.3), 0 0 22px #ffd21f; }
+.lamp:active { transform: translateY(2px); }
+
+/* ---- Knobs ---- */
+.knob { position: relative; width: 240px; height: 240px; margin: 0 auto; outline: 0; --r: 100px; }
+.knob .cap {
+  position: absolute; inset: 62px; border-radius: 50%; cursor: pointer;
+  background: conic-gradient(from 0deg, #7a7a92, #2c2c3b, #86869c, #2c2c3b, #7a7a92);
+  box-shadow: 0 8px 14px rgba(0,0,0,.6), inset 0 0 0 4px rgba(0,0,0,.35);
+  transform: rotate(var(--a, -135deg)); transition: transform .22s cubic-bezier(.3, 1.4, .5, 1);
+}
+.knob .cap i { position: absolute; left: 50%; top: 9px; width: 7px; height: 26px; margin-left: -3.5px; border-radius: 4px; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.6); }
+.knob:focus-visible .cap { box-shadow: 0 8px 14px rgba(0,0,0,.6), inset 0 0 0 4px rgba(0,0,0,.35), 0 0 0 3px rgba(255,255,255,.4); }
+.knob .tick {
+  position: absolute; left: 50%; top: 50%; padding: 4px 5px; border: 0; background: none; cursor: pointer;
+  color: #fff; opacity: .5; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
+}
+.knob .tick.on { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,.9); }
+
+/* ---- Down & distance layout ---- */
+.dd { display: flex; gap: 26px; align-items: stretch; }
+.dd .col { display: flex; flex-direction: column; gap: 14px; min-width: 240px; }
+.dd .col.grow { flex: 1; min-width: 300px; justify-content: space-between; }
+.dd .col .btn { width: 100%; }
+.dd .col .row .btn { flex: 1; width: auto; }
+.dd .col:last-child { min-width: 200px; }
+.dd .knob { width: 230px; height: 230px; --r: 96px; }
+.dd .knob .cap { inset: 58px; }
+@media (max-width: 1100px) { .dd { flex-wrap: wrap; } }
+
+.foot { margin: 18px 4px 0; font-size: 11px; letter-spacing: .12em; opacity: .5; }
+
+/* ---- Hex color + logo drop ---- */
+.swatch { position: relative; flex: 0 0 56px; height: 56px; border-radius: 16px; overflow: hidden; cursor: pointer;
+          box-shadow: 0 5px 0 #08080e, 0 9px 14px rgba(0,0,0,.5); }
+.swatch::after { content: ''; position: absolute; inset: 0; border: var(--stroke) solid #fff; border-radius: inherit; mix-blend-mode: overlay; pointer-events: none; }
+.swatch input { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); border: 0; padding: 0; cursor: pointer; background: none; }
+.drop { position: relative; border-radius: 18px; padding: 16px 12px; text-align: center; cursor: pointer; outline: 0;
+        background: #08080d; box-shadow: inset 0 4px 12px rgba(0,0,0,.75); font-size: 12px; letter-spacing: .18em;
+        border: 2px dashed rgba(255,255,255,.3); transition: border-color .15s, background .15s; }
+.drop small { font-size: 9px; letter-spacing: .2em; opacity: .55; }
+.drop:hover, .drop:focus-visible, .drop.over { border-color: #fff; background: #12121a; }
+.btn[data-logoreset] { font-size: 11px; padding: 10px 12px; }
+
+/* quick color button */
+.btn.quick { flex: 2; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 11px; padding: 10px 12px; }
+.btn.quick i { width: 18px; height: 18px; border-radius: 50%; background: transparent; box-shadow: 0 0 0 2px rgba(255,255,255,.4); flex: none; }
+.btn:disabled { opacity: .45; cursor: default; filter: none; }
+.btn:disabled:active { transform: none; box-shadow: 0 5px 0 #08080e, 0 9px 14px rgba(0,0,0,.5); }
