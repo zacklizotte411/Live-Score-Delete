@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scorebug Launcher</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101015; color: #fff;
+           font-family: 'Montserrat', sans-serif; font-weight: 800; text-align: center; }
+    .card { position: relative; width: min(560px, 90vw); padding: 44px 36px 36px; border-radius: 30px;
+            background: linear-gradient(180deg, #3c3c4b 0%, #232332 20%, #232332 80%, #0a0a19 100%); box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+    .card::after, .go::after { content: ''; position: absolute; inset: 0; border: 2px solid #fff; border-radius: inherit; mix-blend-mode: overlay; pointer-events: none; }
+    h1 { margin: 0 0 8px; font-size: 24px; font-weight: 900; letter-spacing: .22em; }
+    p { margin: 0 0 28px; font-size: 12px; letter-spacing: .14em; opacity: .65; line-height: 1.7; }
+    .go { position: relative; width: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; font-size: 20px; letter-spacing: .14em; padding: 24px 16px;
+          border-radius: 18px; background: linear-gradient(180deg, #5be59b 0%, #1fb865 22%, #1fb865 75%, #0f7d42 100%);
+          box-shadow: 0 6px 0 #08080e, 0 0 24px #1fb865, 0 10px 16px rgba(0,0,0,.5); transition: transform .06s, box-shadow .06s; }
+    .go:active { transform: translateY(5px); box-shadow: 0 1px 0 #08080e, 0 0 24px #1fb865; }
+    .links { margin-top: 26px; font-size: 11px; letter-spacing: .16em; }
+    .links a { color: #fff; opacity: .6; margin: 0 10px; }
+    .msg { margin-top: 18px; min-height: 16px; font-size: 11px; letter-spacing: .12em; color: #ffe45c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>SCOREBUG</h1>
+    <p>ONE CLICK OPENS THE CONTROL PANEL IN A NEW TAB<br>AND THE SCOREBUG IN THIS TAB</p>
+    <button class="go" id="go">LAUNCH SCOREBUG + PANEL</button>
+    <div class="msg" id="msg"></div>
+    <div class="links"><a href="index.html">SCOREBUG ONLY</a><a href="panel.html">PANEL ONLY</a></div>
+  </div>
+
+  <script>
+    // A browser only allows a pop-up tab after a click, so this opens the panel in a new tab on click
+    // and turns this tab into the scorebug. Both pages end up in the same browser, so they can talk.
+    document.getElementById('go').addEventListener('click', () => {
+      const w = window.open('panel.html', '_blank');
+      if (!w) { document.getElementById('msg').textContent = 'THE BROWSER BLOCKED THE NEW TAB. ALLOW POP-UPS FOR THIS PAGE, OR USE THE LINKS BELOW.'; return; }
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
